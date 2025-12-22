@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+        <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Dashboard</h1>
+        <a href="{{ url_for('logout') }}" class="btn btn-danger">Logout</a>
+    </nav>
+    
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <div class="welcome-section">
+            <h2>Welcome back, <span class="username">{{ current_user.username }}</span></h2>
+            <p>Here's what's happening with your account today</p>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">24</div>
+                <div class="stat-label">Active Projects</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">18</div>
+                <div class="stat-label">Tasks Completed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">6</div>
+                <div class="stat-label">Team Members</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">94%</div>
+                <div class="stat-label">Success Rate</div>
+            </div>
+        </div>
+        
+        <div class="cards-grid">
+            <div class="card">
+                <h3>Recent Activity</h3>
+                <p>Track your latest actions and updates across all your projects and tasks</p>
+                <div class="card-footer">
+                    <a href="#" class="card-link">View all →</a>
+                    <span class="badge">12 new</span>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Team Collaboration</h3>
+                <p>Connect with your team members and manage collaborative projects efficiently</p>
+                <div class="card-footer">
+                    <a href="#" class="card-link">Open →</a>
+                    <span class="badge">6 members</span>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Analytics & Reports</h3>
+                <p>View detailed insights and performance metrics for your account and projects</p>
+                <div class="card-footer">
+                    <a href="#" class="card-link">View reports →</a>
+                    <span class="badge">Updated</span>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Account Settings</h3>
+                <p>Manage your profile, security settings, and account preferences</p>
+                <div class="card-footer">
+                    <a href="#" class="card-link">Settings →</a>
+                    <span class="badge">Profile</span>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Notifications</h3>
+                <p>Stay updated with important alerts and messages from your team</p>
+                <div class="card-footer">
+                    <a href="#" class="card-link">View all →</a>
+                    <span class="badge">3 unread</span>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Documentation</h3>
+                <p>Access helpful guides, tutorials, and resources to get the most out of your account</p>
+                <div class="card-footer">
+                    <a href="#" class="card-link">Read docs →</a>
+                    <span class="badge">Help</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
